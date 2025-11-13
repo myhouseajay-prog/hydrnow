@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HydroNow — Order 20L Water</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, textarea { display: block; margin: 5px 0 15px; width: 300px; padding: 8px; }
+    button { padding: 10px 20px; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <h1>⚡ HydroNow — 20L Water Delivery</h1>
+
+  <label>Name:</label>
+  <input type="text" id="name" placeholder="Your name">
+
+  <label>Phone:</label>
+  <input type="text" id="phone" value="7874966900">
+
+  <label>Address:</label>
+  <textarea id="address" placeholder="House / Landmark"></textarea>
+
+  <label>Quantity:</label>
+  <input type="number" id="qty" value="1" min="1">
+
+  <button onclick="orderWhatsApp()">Order & WhatsApp</button>
+
+  <script>
+    const WHATSAPP_NUMBER = "917874966900";
+    const PRICE_PER_CAN = 40;
+    const FREE_CANS = 3;
+
+    function orderWhatsApp() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const qty = parseInt(document.getElementById('qty').value);
+
+      if(!name || !phone || !address) {
+        alert("Please fill name, phone, and address");
+        return;
+      }
+
+      // Apply "buy 50 get 3 free" logic
+      const freeCans = qty >= 50 ? FREE_CANS : 0;
+      const totalQty = qty + freeCans;
+      const totalPrice = qty * PRICE_PER_CAN;
+
+      const message = 
+        `HydroNow Order\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Address: ${address}\n` +
+        `Item: 20L can\n` +
+        `Qty: ${qty}\n` +
+        `Free Cans: ${freeCans}\n` +
+        `Total Cans: ${totalQty}\n` +
+        `Total Price: ₹${totalPrice}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
